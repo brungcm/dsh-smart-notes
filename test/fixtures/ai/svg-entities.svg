@@ -1,0 +1,1 @@
+<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd"><!ENTITY lol "lol">]><svg viewBox="0 0 100 100"><!-- <script>alert(1)</script> --><text x="1" y="10">&xxe;&lol;&lt;script&gt;alert(1)&lt;/script&gt;</text><rect x="1" y="1" width="10" height="10" fill="&#106;avascript:alert(1)"/></svg>

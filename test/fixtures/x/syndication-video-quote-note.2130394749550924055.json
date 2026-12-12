@@ -1,0 +1,50 @@
+{
+  "__typename": "Tweet",
+  "id_str": "2130394749550924055",
+  "text": "Truncated parent text",
+  "user": {
+    "name": "Sample Long",
+    "screen_name": "sample_long"
+  },
+  "created_at": "2020-01-02T03:04:05.000Z",
+  "entities": {},
+  "note_tweet": {
+    "is_expandable": true
+  },
+  "mediaDetails": [
+    {
+      "type": "video",
+      "media_url_https": "https://pbs.example/posters/long.jpg",
+      "original_info": {
+        "width": 1280,
+        "height": 720
+      },
+      "video_info": {
+        "duration_millis": 96000,
+        "variants": [
+          {
+            "content_type": "video/mp4",
+            "bitrate": 100,
+            "url": "https://media.example/long-low.mp4"
+          },
+          {
+            "content_type": "video/mp4",
+            "bitrate": 1000,
+            "url": "https://media.example/long-high.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "quoted_tweet": {
+    "__typename": "Tweet",
+    "id_str": "9002",
+    "text": "Truncated quoted",
+    "user": {
+      "name": "Quoted Author",
+      "screen_name": "quoted_author"
+    },
+    "created_at": "2020-01-03T03:04:05.000Z",
+    "entities": {}
+  }
+}

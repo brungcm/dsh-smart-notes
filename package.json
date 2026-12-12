@@ -1,0 +1,77 @@
+{
+  "name": "dsh-smart-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart notes for DeepSeek Harness: Google-Keep-style notes with links (YouTube, X, Instagram, articles) and files, read and summarized by an LLM in your chosen note-taking framework, related to your other notes and to your DSH projects.",
+  "license": "MIT",
+  "repository": "github:brungcm/dsh-smart-notes",
+  "homepage": "https://github.com/brungcm/dsh-smart-notes#readme",
+  "bugs": "https://github.com/brungcm/dsh-smart-notes/issues",
+  "keywords": ["dsh-plugin", "deepseek-harness", "dsh", "smart-notes", "knowledge-graph", "note-taking", "ai-summarization"],
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/*.js",
+    "lib/pdfjs/**",
+    "cordis.patch.yml",
+    "icon.svg",
+    "THIRD_PARTY_NOTICES.md", "docs/", "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test 'test/host/*.test.ts' 'test/ai/*.test.ts' 'test/knowledge/*.test.ts' 'test/readers/*.test.ts' 'test/client/*.test.ts'",
+    "test:e2e": "node --test --test-concurrency=2 'test/e2e/*.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "chart.js": "^4.6.3",
+    "d3-force": "^3.0.1",
+    "franc-min": "^6.2.0",
+    "jszip": "^3.10.2",
+    "linkedom": "^0.18.15",
+    "lucide-react": "^1.90.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "~18.3",
+    "@types/react-dom": "~18.3",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^7.0.2"
+  }
+}

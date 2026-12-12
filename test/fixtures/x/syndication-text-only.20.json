@@ -1,0 +1,11 @@
+{
+  "__typename": "Tweet",
+  "id_str": "20",
+  "text": "synthetic text only",
+  "user": {
+    "name": "Sample Author",
+    "screen_name": "sample_author"
+  },
+  "created_at": "2020-01-02T03:04:05.000Z",
+  "entities": {}
+}

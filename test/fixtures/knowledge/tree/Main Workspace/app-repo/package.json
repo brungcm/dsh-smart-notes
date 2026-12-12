@@ -1,0 +1,21 @@
+{
+  "name": "app-repo",
+  "description": "Loyalty web app",
+  "keywords": [
+    "loyalty",
+    "rewards"
+  ],
+  "scripts": {
+    "deploy": "TOKEN=SUPERSECRET-SCRIPT deploy"
+  },
+  "repository": {
+    "url": "https://user:SUPERSECRET-URL@example.com/r.git"
+  },
+  "dependencies": {
+    "react": "^18",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "vitest": "^1"
+  }
+}

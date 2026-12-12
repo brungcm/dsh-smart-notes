@@ -1,0 +1,45 @@
+{
+  "__typename": "Tweet",
+  "id_str": "894001459754180609",
+  "text": "synthetic gallery",
+  "user": {
+    "name": "Sample Gallery",
+    "screen_name": "sample_gallery"
+  },
+  "created_at": "2020-01-02T03:04:05.000Z",
+  "entities": {},
+  "mediaDetails": [
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/one.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/two.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/three.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/four.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    }
+  ]
+}

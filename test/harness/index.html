@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart notes harness</title>
+<link rel="stylesheet" href="/out/theme.css">
+<style>
+  :root { --dsh-font-family-text-default: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Noto Sans", Roboto, sans-serif; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font-family: var(--dsw-font-family); }
+  #root, .h-shell { height: 100%; }
+  .h-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+  .h-shell.h-rail { grid-template-columns: minmax(0, 1fr); }
+  .h-side { background: var(--dsw-specific-sidebar-fill, var(--dsw-alias-bg-layer-1)); border-right: 1px solid var(--dsw-alias-border-l1); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .h-side__title { font-weight: 700; padding: 6px 10px 12px; font-size: 14px; }
+  .h-side__row { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .h-side__row.is-on { background: var(--dsw-alias-interactive-bg-active); color: var(--dsw-alias-label-primary); }
+  .h-side__icon { display: inline-flex; }
+  .h-main { min-width: 0; height: 100%; overflow: hidden; }
+  html.h-full, html.h-full body, html.h-full #root, html.h-full .h-shell { height: auto; min-height: 100%; }
+  html.h-full .h-main { height: auto; overflow: visible; }
+  html.h-full .sn-app, html.h-full .sn-app__scroll { height: auto; overflow: visible; }
+</style></head>
+<body><div id="root"></div><script src="/out/harness.js"></script></body></html>

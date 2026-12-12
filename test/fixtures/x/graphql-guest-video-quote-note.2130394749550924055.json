@@ -1,0 +1,63 @@
+{
+  "data": {
+    "tweetResult": {
+      "result": {
+        "__typename": "Tweet",
+        "legacy": {
+          "id_str": "2130394749550924055",
+          "full_text": "legacy truncated",
+          "created_at": "Tue Jan 02 03:04:05 +0000 2020",
+          "entities": {},
+          "extended_entities": {
+            "media": [
+              {
+                "type": "video",
+                "media_url_https": "https://pbs.example/posters/long.jpg",
+                "original_info": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "video_info": {
+                  "duration_millis": 96000,
+                  "variants": [
+                    {
+                      "content_type": "video/mp4",
+                      "bitrate": 100,
+                      "url": "https://media.example/long-low.mp4"
+                    },
+                    {
+                      "content_type": "video/mp4",
+                      "bitrate": 1000,
+                      "url": "https://media.example/long-high.mp4"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "note_tweet": {
+          "note_tweet_results": {
+            "result": {
+              "text": "Full details at https://example.test/article/\nSynthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. Synthetic long note content. ",
+              "entity_set": {
+                "urls": []
+              }
+            }
+          }
+        },
+        "quoted_status_result": {
+          "result": {
+            "__typename": "Tweet",
+            "legacy": {
+              "id_str": "9002",
+              "full_text": "Synthetic quoted full text",
+              "created_at": "Tue Jan 02 03:04:05 +0000 2020",
+              "entities": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "__typename": "Tweet",
+  "id_str": "1872362712958906460",
+  "text": "Synthetic truncated parent text",
+  "user": {
+    "name": "Sample Parent",
+    "screen_name": "sample_parent"
+  },
+  "created_at": "2020-01-02T03:04:05.000Z",
+  "entities": {},
+  "note_tweet": {
+    "is_expandable": true
+  },
+  "quoted_tweet": {
+    "__typename": "Tweet",
+    "id_str": "9001",
+    "text": "Synthetic quoted media",
+    "user": {
+      "name": "Quoted Author",
+      "screen_name": "quoted_author"
+    },
+    "created_at": "2020-01-02T03:04:05.000Z",
+    "entities": {},
+    "mediaDetails": [
+      {
+        "type": "video",
+        "media_url_https": "https://pbs.example/posters/quoted.jpg",
+        "original_info": {
+          "width": 1280,
+          "height": 720
+        },
+        "video_info": {
+          "duration_millis": 0,
+          "variants": [
+            {
+              "content_type": "video/mp4",
+              "bitrate": 100,
+              "url": "https://media.example/quoted-low.mp4"
+            },
+            {
+              "content_type": "video/mp4",
+              "bitrate": 1000,
+              "url": "https://media.example/quoted-high.mp4"
+            }
+          ]
+        }
+      },
+      {
+        "type": "photo",
+        "media_url_https": "https://pbs.example/media/quoted-photo.jpg",
+        "original_info": {
+          "width": 640,
+          "height": 480
+        }
+      }
+    ]
+  }
+}

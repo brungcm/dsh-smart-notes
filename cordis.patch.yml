@@ -1,0 +1,8 @@
+# dsh-smart-notes: one Host row (routes, store, queue, LLM calls). The dsh.client manifest loads ./client in the page.
+- insert:
+    - id: smart-notes
+      name: dsh-smart-notes
+      config:
+        dataDir: ''
+        maxUploadBytes: 52428800
+        workers: 2

@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><script>fetch('/api/x',{credentials:'include'})</script><script type="text/ecmascript"><![CDATA[alert(document.cookie)]]></script><rect x="1" y="1" width="10" height="10"/></svg>

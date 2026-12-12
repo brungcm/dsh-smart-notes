@@ -1,0 +1,52 @@
+{
+  "__typename": "Tweet",
+  "id_str": "1950259395432239395",
+  "text": "synthetic mixed media",
+  "user": {
+    "name": "Sample Mixed",
+    "screen_name": "sample_mixed"
+  },
+  "created_at": "2020-01-02T03:04:05.000Z",
+  "entities": {},
+  "mediaDetails": [
+    {
+      "type": "video",
+      "media_url_https": "https://pbs.example/posters/mixed.jpg",
+      "original_info": {
+        "width": 1280,
+        "height": 720
+      },
+      "video_info": {
+        "duration_millis": 25000,
+        "variants": [
+          {
+            "content_type": "video/mp4",
+            "bitrate": 100,
+            "url": "https://media.example/mixed-low.mp4"
+          },
+          {
+            "content_type": "video/mp4",
+            "bitrate": 1000,
+            "url": "https://media.example/mixed-high.mp4"
+          }
+        ]
+      }
+    },
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/a.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "type": "photo",
+      "media_url_https": "https://pbs.example/media/b.jpg",
+      "original_info": {
+        "width": 640,
+        "height": 480
+      }
+    }
+  ]
+}
