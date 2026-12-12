@@ -50,6 +50,9 @@ async function boot() {
   try { sessionStorage.removeItem('dsh-smart-notes.nav') } catch { /* ignore */ }
   const nav = qs.get('nav')
   if (nav) sessionStorage.setItem('dsh-smart-notes.nav', nav)
+  for (const service of ['remote', 'remote.session', 'uiWorkspace']) {
+    if (!client.inject.includes(service)) throw new Error('Missing client injection: ' + service)
+  }
   client.apply(ctx)
   createRoot(document.getElementById('root') as HTMLElement).render(createElement(Shell))
   const clicks = (qs.get('click') ?? '').split('|').filter(Boolean)

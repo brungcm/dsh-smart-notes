@@ -10,7 +10,7 @@ import { NavIcon, NotesApp } from './ui/App.tsx'
 type Ctx = any
 const ID = 'smart-notes'
 
-export const inject = ['slots', 'locale']
+export const inject = ['slots', 'locale', 'remote', 'remote.session', 'uiWorkspace']
 
 export function apply(ctx: Ctx): void {
   ctx.effect(() => {
