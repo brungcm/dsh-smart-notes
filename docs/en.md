@@ -2,10 +2,11 @@
 
 [Português](pt.md) · [简体中文](zh.md) · [Full English README](../README.md)
 
-Install in the DSH web profile. AI features can send necessary note, source, or workspace context to your configured provider. Screenshots and demo material use sample data; this guide makes no claim that an environment, link, release asset, or installation was independently verified.
+Install in the DSH web profile. AI features can send necessary note, source, or workspace context to your configured provider. Screenshots use sample data.
 
 ```sh
-dsh plugin --profile web add github:brungcm/dsh-smart-notes
+dsh plugin --profile web add dsh-smart-notes
+dsh plugin --profile web list
 ```
 
 ![Notes board](board.png)

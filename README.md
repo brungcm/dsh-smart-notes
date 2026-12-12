@@ -6,7 +6,7 @@
 
 ![DSH Smart Notes](docs/banner.png)
 
-> Screenshots and video use sample notes. [Release notes and verification limits](https://github.com/brungcm/dsh-smart-notes/releases/tag/v0.1.0) · [Install](#installation)
+> Screenshots use sample notes. [Release notes and verification limits](https://github.com/brungcm/dsh-smart-notes/releases/tag/v0.1.0) · [Install](#installation)
 
 ### Interface captures
 
@@ -15,8 +15,6 @@
 ![Knowledge graph](docs/graph.png)
 
 ![Mobile view](docs/mobile.png)
-
-[Watch the demo video](https://github.com/brungcm/dsh-smart-notes/releases/download/v0.1.0/demo.mp4)
 
 ## What it does
 
@@ -56,10 +54,11 @@ The executive summary is limited to 80 words. **Regenerate** applies updated opt
 
 ## Installation
 
-In the DSH web profile, open **Plugins → Add plugin** and use `github:brungcm/dsh-smart-notes`. Or run:
+In **Plugins → Add plugin**, enter `dsh-smart-notes` ([npm](https://www.npmjs.com/package/dsh-smart-notes)). For the GitHub default branch, enter `github:brungcm/dsh-smart-notes` instead. To install from npm in a terminal:
 
 ```sh
-dsh plugin --profile web add github:brungcm/dsh-smart-notes
+dsh plugin --profile web add dsh-smart-notes
+dsh plugin --profile web list
 ```
 
 Review permissions and follow your profile’s reload guidance. Effective availability depends on the local DSH environment.

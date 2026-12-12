@@ -6,7 +6,7 @@
 
 Plugin de notas inteligentes para a Web GUI do DeepSeek Harness (DSH). Transforma links, arquivos e texto em notas pesquisáveis, resumos com fontes, relações entre ideias e dicas ligadas aos seus projetos. Esta documentação descreve a versão **0.1.0** com artefatos compilados em `lib/`.
 
-> **Privacidade primeiro:** as capturas são ilustrativas e usam dados simulados; esta documentação não declara que qualquer ambiente, link ou instalação foi verificado.
+> **Privacidade primeiro:** as capturas são ilustrativas e usam dados simulados.
 
 ![Quadro de notas](board.png)
 
@@ -47,10 +47,11 @@ O índice considera workspaces, subprojetos e repositórios até três níveis. 
 
 ## Instalação e limites
 
-No perfil web do DSH, abra **Plugins → Add plugin** e use `github:brungcm/dsh-smart-notes`; alternativamente:
+Em **Plugins → Add plugin**, informe `dsh-smart-notes` ([npm](https://www.npmjs.com/package/dsh-smart-notes)). Para usar a versão da branch principal, informe `github:brungcm/dsh-smart-notes`. Pelo terminal:
 
 ```sh
-dsh plugin --profile web add github:brungcm/dsh-smart-notes
+dsh plugin --profile web add dsh-smart-notes
+dsh plugin --profile web list
 ```
 
 Revise as permissões e siga a orientação de recarga do seu perfil. A disponibilidade efetiva depende do ambiente local.

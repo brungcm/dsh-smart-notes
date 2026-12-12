@@ -2,18 +2,17 @@
 
 [Português](pt.md) · [English](en.md) · [根目录 README](../README.md)
 
-DSH Smart Notes 是 DeepSeek Harness Web GUI 的本地优先智能笔记插件。它保存来源，整理笔记，生成可配置的摘要，并把想法连接到项目。本文档描述预期行为，不声称任何环境、链接、发布文件或安装已经独立验证。截图和演示使用示例数据。
-
-[观看演示视频](https://github.com/brungcm/dsh-smart-notes/releases/download/v0.1.0/demo.mp4)
+DSH Smart Notes 是 DeepSeek Harness Web GUI 的本地优先智能笔记插件。它保存来源，整理笔记，生成可配置的摘要，并把想法连接到项目。截图使用示例数据。
 
 ![笔记看板](board.png)
 
 ## 安装与快速流程
 
-在 DSH 网页配置中打开 **Plugins → Add plugin**，使用 `github:brungcm/dsh-smart-notes`；也可以运行：
+在 **Plugins → Add plugin** 中输入 `dsh-smart-notes`（[npm](https://www.npmjs.com/package/dsh-smart-notes)）。如需安装 GitHub 主分支，请输入 `github:brungcm/dsh-smart-notes`。也可在终端运行：
 
 ```sh
-dsh plugin --profile web add github:brungcm/dsh-smart-notes
+dsh plugin --profile web add dsh-smart-notes
+dsh plugin --profile web list
 ```
 
 1. 在侧栏打开 **Smart notes**。
