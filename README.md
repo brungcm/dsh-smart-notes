@@ -1,132 +1,92 @@
 # DSH Smart Notes
 
-[English](docs/en.md) · [简体中文](docs/zh.md) · [Instalar](#instalação-e-requisitos) · [MIT](LICENSE)
+[Português](docs/pt.md) · [简体中文](docs/zh.md) · [MIT](LICENSE)
 
-**Do artigo à nota que explica uma decisão do projeto.** Guarde a fonte, escreva o que importa e ligue a ideia a outras notas sem sair do DSH.
+**From source to a note that explains a project decision.** DSH Smart Notes is a local-first smart-notes plugin for the DeepSeek Harness Web GUI. It keeps sources with notes, produces configurable summaries, and connects ideas to projects.
 
-Plugin de notas inteligentes para a Web GUI do DeepSeek Harness (DSH). Transforma links, arquivos e texto em notas pesquisáveis, resumos com fontes, relações entre ideias e dicas ligadas aos seus projetos. Esta documentação descreve a versão **0.1.0** com artefatos compilados em lib/.
+![DSH Smart Notes](docs/banner.png)
 
-> **Privacidade primeiro:** as capturas deste README são ilustrativas, feitas com dados simulados do harness.
+> Screenshots and video use sample notes. [Release notes and verification limits](https://github.com/brungcm/dsh-smart-notes/releases/tag/v0.1.0) · [Install](#installation)
 
-![Quadro de notas](docs/board.png)
+### Interface captures
 
-## Sumário
+![Notes board](docs/board.png)
 
-- [Visão geral](#visão-geral)
-- [Tutorial rápido](#tutorial-rápido)
-- [Adicionar e processar conteúdo](#adicionar-e-processar-conteúdo)
-- [Organizar e encontrar notas](#organizar-e-encontrar-notas)
-- [Resumo, fontes e exportação](#resumo-fontes-e-exportação)
-- [Grafo e dicas de projetos](#grafo-e-dicas-de-projetos)
-- [Privacidade e segurança](#privacidade-e-segurança)
-- [Instalação e requisitos](#instalação-e-requisitos)
-- [FAQ](#faq)
+![Knowledge graph](docs/graph.png)
 
-## Visão geral
+![Mobile view](docs/mobile.png)
 
-O Smart Notes oferece quadro estilo Google Keep (cartões, cores, fixação, labels, checklist, arquivamento e lixeira), leitura automática de YouTube, X, Instagram, artigos e arquivos PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown e HTML (até 50 MB), além de resumos configuráveis por objetivo, idioma, tamanho, modelo LLM e frameworks Cornell, Outline, Mind Mapping, Charting, Sentence, Boxing e Zettelkasten. Também oferece evidências por timestamp/página/seção, wikilinks, backlinks, relações sugeridas, grafo e dicas ligadas a projetos. A interface cobre inglês, chinês, japonês, espanhol, francês, alemão, russo e português brasileiro.
+[Watch the demo video](https://github.com/brungcm/dsh-smart-notes/releases/download/v0.1.0/demo.mp4)
 
-## Tutorial rápido
+## What it does
 
-1. Na Web GUI do DSH, selecione **Smart notes** na barra lateral.
-2. Clique em **Take a note**, escreva título opcional e contexto.
-3. Cole um link ou arraste um arquivo; escolha objetivo, idioma, tamanho, framework e modelo, se quiser.
-4. Aguarde **queued → reading → summarizing → ready**.
-5. Abra o cartão para ver sumário executivo, resumo estruturado, fontes, conteúdo extraído, relações e dicas.
+- Capture typed notes, public HTTP(S) links, and files.
+- Read YouTube, X, Instagram, articles, and generic pages when publicly accessible.
+- Extract PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown, and HTML files up to 50 MB.
+- Generate executive and structured summaries with an objective, language, length, framework, and selected model.
+- Preserve evidence such as timestamps, pages, sections, and paragraphs when available.
+- Organize notes with pinning, colors, labels, checklists, archive, trash, and accent-insensitive search.
+- Create wikilinks with `[[...]]`, backlinks, suggested relations, a graph, and project tips.
+- Export a self-contained HTML document.
 
-A nota é salva automaticamente após uma pausa de digitação. Texto sem fonte com pelo menos 150 palavras também pode ser resumido.
+## Five-minute workflow
 
-Experimente criar uma nota chamada **Cache** e escrever `[[Cache]]` em uma segunda nota chamada **Desempenho**. Abra o grafo para verificar a conexão.
+1. Open **Smart notes** in the DSH sidebar.
+2. Select **Take a note**, then enter optional title and context.
+3. Paste a URL or drop a file. Choose options when needed.
+4. Wait for **queued → reading → summarizing → ready**.
+5. Open the card to inspect the summary, sources, extracted content, relations, and tips.
 
-## Adicionar e processar conteúdo
+A note saves after a typing pause. Text without a source can also be summarized when it contains at least 150 words. Repeated links show the existing note; **Add anyway** creates a deliberate duplicate. Each note accepts up to 10 sources.
 
-URLs HTTP(S) são classificadas como YouTube, X, Instagram, artigo/blog ou página genérica. Links repetidos mostram a nota existente; **Add anyway** permite duplicar conscientemente. Cada nota aceita até 10 fontes.
+## Sources and limitations
 
-- YouTube tenta legendas manuais, automáticas, traduzidas e transcrição local.
-- X e Instagram leem conteúdo público, imagens, carrosséis e vídeos acessíveis sem login.
-- Artigos extraem título, autor, data e texto principal, removendo navegação, anúncios e comentários.
-- Arquivos aceitos: PDF, DOCX, PPTX, XLSX, CSV, TXT, Markdown e HTML. Arquivos acima de 50 MB são recusados. PDF sem camada de texto aparece como **no text** (sem OCR no v1).
+Source readers depend on public availability and site behavior. YouTube tries available captions and local transcription. X and Instagram readers handle publicly accessible text and media; long X posts can be incomplete without authorized host configuration (`DSH_SMART_NOTES_X_BEARER`). Failed sources offer **Retry** or **Paste content**. Scanned PDFs show **no text**; v1 does not perform OCR.
 
-Falhas mostram o motivo e oferecem **Retry** ou **Paste content**.
+The executive summary is limited to 80 words. **Regenerate** applies updated options. Rejected suggested relations are not suggested again. The project index reads README, AGENTS.md, CLAUDE.md, manifests, and `specs/*/spec.md`, to three levels and up to 64 KB per project.
 
-## Organizar e encontrar notas
+## Privacy and security
 
-Fixe notas para mantê-las no topo; use cores, labels e checklist. A busca cobre título, corpo, conteúdo extraído e resumo, ignorando maiúsculas e acentos. Combine filtros de fonte e label. **Archive** remove do quadro sem apagar; **Trash** pede confirmação e remove definitivamente após 30 dias.
+- SQLite, files, and images are stored locally under `$DSH_HOME/smart-notes` by default.
+- Content can be sent to the selected source, embedded player, or configured LLM provider when required by the operation; review those providers’ policies.
+- Local speech-to-text uses the DSH service when available.
+- The project index skips `.env*`, `*.pem`, `*.key`, `credentials*`, `id_rsa*`, and equivalent secret patterns.
+- Exclude workspaces in Settings before indexing them. Use synthetic data in screenshots and fixtures.
+- Do not put credentials, tokens, or unnecessary personal data in notes, issues, or Git.
 
-## Resumo, fontes e exportação
+## Installation
 
-O sumário executivo tem até 80 palavras. O restante respeita o intervalo escolhido, sem inventar conteúdo quando a fonte é curta. O objetivo aparece em **For your objective**. O resumo é somente leitura: ajuste opções e confirme **Regenerate**. **Export HTML** baixa arquivo autocontido, inclusive gráficos e diagramas.
+In the DSH web profile, open **Plugins → Add plugin** and use `github:brungcm/dsh-smart-notes`. Or run:
 
-## Grafo e dicas de projetos
+```sh
+dsh plugin --profile web add github:brungcm/dsh-smart-notes
+```
 
-![Grafo de relações](docs/graph.png)
+Review permissions and follow your profile’s reload guidance. Effective availability depends on the local DSH environment.
 
-Digite [[ no editor para inserir wikilinks e criar backlinks. **Graph** diferencia links do usuário e relações do agente; filtros permitem restringir por label, fonte ou projeto. Relações rejeitadas não são sugeridas novamente.
+Requirements: DSH 0.2.2 or newer with Web GUI and Node.js 24 or newer. `yt-dlp` and `ffmpeg` are optional. The repository includes compiled `lib/` artifacts for the packaged plugin.
 
-O índice considera workspaces, subprojetos e repositórios até três níveis. Lê apenas README, AGENTS.md, CLAUDE.md, manifestos e specs/*/spec.md, no máximo 64 KB por projeto. A aba **Tips** explica a relevância e indica aplicação concreta.
-
-![Uso em tela móvel](docs/mobile.png)
-
-## Privacidade e segurança
-
-- SQLite, arquivos e imagens ficam em $DSH_HOME/smart-notes.
-- Dados saem somente para a origem escolhida, players incorporados e o provedor do modelo LLM selecionado.
-- Transcrição local usa o serviço speech-to-text do DSH quando disponível.
-- O índice não lê .env*, *.pem, *.key, credentials*, id_rsa* nem padrões equivalentes.
-- Exclua workspaces nas configurações antes de indexá-los. Use dados sintéticos nas capturas do harness.
-
-## Instalação e requisitos
-
-1. No perfil web do DSH, abra **Plugins → Add plugin**. Use a origem GitHub    `github:brungcm/dsh-smart-notes`. Como alternativa, no terminal:
-
-   ```sh
-   dsh plugin --profile web add github:brungcm/dsh-smart-notes
-   ```
-
-2. Revise as permissões e confirme. Siga a orientação de recarga do DSH para o seu perfil. Procure **Notas inteligentes** na barra lateral.
-3. Antes de usar dados de trabalho, crie uma nota de teste e recarregue a página. Se não aparecer, confira o perfil e o registro de carregamento do plugin.
-
-**Limites:** sites podem mudar ou bloquear acesso. Para posts longos do X, a tentativa adicional depende de configuração autorizada no ambiente do host (`DSH_SMART_NOTES_X_BEARER`). Sem ela, o texto público pode ficar incompleto. Cole o trecho que faltar. Não inclua credenciais em notas, issues ou no Git.
-
-DSH 0.2.2 ou mais recente com Web GUI e Node.js 24 ou mais recente. O pacote contém lib/index.js, lib/worker.js, lib/client.js e recursos PDF. yt-dlp e ffmpeg são opcionais. Para a cópia extraída com lib já compilado, não é necessário npm ci nem recompilação para uso.
-
-## Desenvolvimento e testes focados
+## Development
 
 ```sh
 npm ci --ignore-scripts
 npm run typecheck
 npm test
 npm run build
-# Opcional: DSH_ROOT deve conter node_modules/@deepseek-ai/dsh-client-ui-theme/src/styles
-export DSH_ROOT=/caminho/do/dsh CHROME=/caminho/do/chrome
-node test/harness/build.mjs && npm run test:e2e
 ```
 
-Para contribuir, abra uma [issue](https://github.com/brungcm/dsh-smart-notes/issues) com versão do DSH, sistema, passos mínimos, resultado esperado e observado. Use apenas exemplos fictícios.
-
-Referências para mantenedores: node build.mjs; npx tsc --noEmit; node --test 'test/client/board.test.ts' 'test/client/graph.test.ts'; node --test 'test/host/core.test.ts' 'test/knowledge/*.test.ts'; node --test 'test/e2e/board.test.ts' 'test/e2e/graph.test.ts'. Fixtures são locais e não exigem rede.
+Fixtures are local and do not require network access. For issues, include DSH version, operating system, minimal steps, expected result, and observed result using fictional examples.
 
 ## FAQ
 
-**Envia notas para a nuvem?** O armazenamento padrão é local. Resumos, relações e dicas podem enviar texto, imagens e contexto dos projetos ao modelo configurado. Verifique a política do provedor.
+**Does it send notes to the cloud?** Storage is local by default. Summaries, relations, tips, and source processing can send necessary text, images, or project context to the configured model or source.
 
-**Funciona sem LLM?** Guardar, pesquisar, organizar e wikilinks funcionam; leitura e resumo automático dependem de modelo disponível.
+**Does it work without an LLM?** Saving, searching, organizing, and wikilinks work; automatic reading and summaries depend on available providers.
 
-**Por que não há transcrição?** Podem faltar legendas, transcrição local ou autenticação pública; o cartão explica e aceita conteúdo colado.
+**Why is there no transcript?** Captions, local transcription, or public access may be unavailable. The card explains the failure and accepts pasted content.
 
-**Faz OCR?** Não no v1; PDFs sem camada de texto mostram no text.
+**Where is evidence shown?** Each cited point uses the finest location supplied by the source, such as timestamp, page, section, or paragraph.
 
-**Posso editar o resumo?** Não diretamente; use Regenerate ou edite o corpo da nota.
+## License
 
-**Qual o limite?** Dez fontes por nota e 50 MB por arquivo.
-
-**Onde vejo a origem?** Cada ponto cita timestamp, página, seção ou parágrafo.
-
-## Guias em outros idiomas
-
-- [English quick guide](docs/en.md)
-- [简体中文快速指南](docs/zh.md)
-
-## Licença
-
-MIT. Consulte THIRD_PARTY_NOTICES.md.
+MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
