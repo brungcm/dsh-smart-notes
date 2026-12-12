@@ -1,3 +1,6 @@
+- [x] REQ-05.1–5: sessão, painel e envio autorizado
+- [x] REQ-03.1–3, NFR-02: edição e atualização por voz
+- [x] REQ-04.1–3: sessão e entrega
 - [x] REQ-02.1: idioma da interface e datas
 - [x] REQ-02.2–3: geração e tradução
 - [x] REQ-01.1–3, REQ-02.2, NFR-01: conversa isolada, testes e revisão

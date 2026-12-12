@@ -5,6 +5,7 @@
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { SmartNotesApp, ApiError } from './app.ts'
+import { createDispatcher } from './workspace.ts'
 import * as readers from './readers/index.ts'
 import * as ai from './ai/index.ts'
 import * as knowledge from './knowledge/index.ts'
@@ -52,6 +53,11 @@ export function apply(ctx: Ctx, config: Config = {}): void {
     app.transcriberFactory = () => readers.createTranscriber(c, app.tools, log)
     if (app.toolsReady) { try { app.transcriber = app.transcriberFactory() } catch (e) { log.warn('speech-to-text unavailable', String(e)) } }
     return () => { app.transcriber = null; app.transcriberFactory = null }
+  })
+  ctx.inject(['workspaceRegistry','sessionController','remoteAccess'], (c: Ctx) => {
+    app.dispatchNote = createDispatcher({remote:{session:c.sessionController}, workspaceRegistry:{list: () =>
+      c.workspaceRegistry.list().filter((w:any) => c.remoteAccess.allows({kind:'workspace',id:w.id}) && !app.store.settings().excludedWorkspaces.includes(w.id))}})
+    return () => { app.dispatchNote = null }
   })
   ctx.inject(['workspaceRegistry'], (c: Ctx) => {
     app.workspaces = () => { try { return (c.workspaceRegistry.list() as any[]).map((w) => ({ id: String(w.id), title: String(w.title ?? ''), path: String(w.path) })) } catch { return [] } }

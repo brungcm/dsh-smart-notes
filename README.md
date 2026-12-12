@@ -33,6 +33,8 @@ Choose **Plugin language** in Settings to use an available UI translation and se
 
 With the compatible Live Voice plugin enabled and ChatGPT connected, open a note and choose **Talk about this note**. This sends its text, summary and extracted source material to Live Voice/ChatGPT. Wait for the listening indicator before speaking. Incomplete extractions block the call. End it explicitly or leave the note.
 
+Live Voice is optional. Its compatible client and host, a connected account and the DSH session API enable the microphone in the card footer, the note button and the native transcript. Each call creates a dedicated DSH session. The first question carries the note context and extracted sources to the session; accepted prompts are distinct from final answers. To forward just a message to another accessible session, say “Envie revisar preço para a sessão [ID]” and confirm. Try “Adicione à nota: revisar preço”, “Troque preço por valor” or “Abra uma nova sessão no IGOS para implementar o checklist”. Review the preview before saying “Confirmo” or “Cancelar”. Session handoff sends the saved note or selected body text, not the entire call.
+
 ## Five-minute workflow
 
 1. Open **Smart notes** in the DSH sidebar.

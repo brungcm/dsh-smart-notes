@@ -63,6 +63,7 @@ export class SmartNotesApp {
   readonly bus = new EventBus()
   llm: LlmClient | null = null
   transcriber: Transcriber | null = null
+  dispatchNote: ReturnType<typeof import('./workspace.ts').createDispatcher> | null = null
   workspaces: (() => { id: string; title: string; path: string }[]) | null = null
   tools: ExternalTools = { ytDlp: null, ffmpeg: null }
   /** Builds the local transcriber once ffmpeg is known (set by index.ts when speechToText is injected). */
@@ -436,8 +437,21 @@ export class SmartNotesApp {
       this.bus.emit('notes', {})
       return this.store.mustNote(note.id)
     },
-    'notes.update': (b: { id: string; patch: NoteDraft }) => {
+    'notes.startSession': async (b) => {
+      const n = this.store.mustNote(id(b?.id))
+      if (n.trashedAt || b.expectedRevision !== n.updatedAt) throw new ApiError(409, 'note_changed')
+      if (!this.dispatchNote) throw new ApiError(503, 'workspace_unavailable')
+      const { project, task, requestId, excerpt } = b
+      if (![project, task, requestId].every(v => typeof v === 'string' && v.trim()) ||
+          project.length > 200 || task.length > 8000 || !/^[a-z0-9-]{16,80}$/i.test(requestId)) throw new ApiError(400, 'bad_request')
+      if (excerpt !== undefined && (typeof excerpt !== 'string' || !excerpt.trim() || !n.body.includes(excerpt))) throw new ApiError(409, 'note_changed')
+      const {title, body, checklist, summary} = n
+      const context = excerpt ?? JSON.stringify({title, body, checklist, summary}, (k,v) => ['svg','model','usage'].includes(k) ? undefined : v)
+      return this.dispatchNote({project, task, requestId, context})
+    },
+    'notes.update': (b: { id: string; patch: NoteDraft; expectedRevision?: string }) => {
       const before = this.store.mustNote(id(b?.id))
+      if (b.expectedRevision !== undefined && (before.trashedAt || before.updatedAt !== b.expectedRevision)) throw new ApiError(409, 'note_changed')
       const n = this.store.updateNote(before.id, b?.patch ?? {})
       if (b?.patch?.body !== undefined || b?.patch?.checklist !== undefined) this.afterTextEdit(n.id)
       this.bus.emit('notes', {})

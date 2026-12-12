@@ -75,6 +75,23 @@ async function waitFor(cond: () => boolean, ms = 4000): Promise<void> {
 const call = <T = any>(r: Rig, name: string, body: unknown = {}): Promise<T> => r.app.call(name, body) as Promise<T>
 function done(r: Rig): void { r.app.stop(); rmSync(r.dir, { recursive: true, force: true }) }
 
+test('[REQ-03.1–3][REQ-04.1] voice checks revision and passes only saved input', async () => {
+  const r = rig()
+  try {
+    const n = await call(r,'notes.create',{body:'primeiro'})
+    const updated = await call(r,'notes.update',{id:n.id,expectedRevision:n.updatedAt,patch:{body:'versão final'}})
+    await assert.rejects(call(r,'notes.update',{id:n.id,expectedRevision:'stale',patch:{body:'outra'}}))
+    const params = {id:n.id,expectedRevision:updated.updatedAt,project:'IGOS',task:'teste',requestId:'test-123456789012345'}
+    const inputs:string[] = []
+    r.app.dispatchNote = async ({context}) => { inputs.push(context); return {sent:true,sessionId:'test'} }
+    await assert.rejects(call(r,'notes.startSession',{...params,excerpt:'ausente'}))
+    await assert.rejects(call(r,'notes.startSession',{...params,expectedRevision:'stale'}))
+    await call(r,'notes.startSession',params)
+    assert.equal(inputs.length,1)
+    assert.equal(JSON.parse(inputs[0]!).body,'versão final')
+  } finally { done(r) }
+})
+
 test('[REQ-02.3] [NFR-20] notes, sources and summaries survive a restart of the store', async () => {
   const r = rig()
   const n = await call(r, 'notes.create', { title: 'Keep me', body: 'hello', urls: ['https://example.com/blog/post'] })

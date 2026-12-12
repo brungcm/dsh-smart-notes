@@ -226,7 +226,8 @@ export interface Api {
   'notes.get': { req: { id: string }; res: Note }
   'notes.content': { req: { id: string }; res: NoteContent[] }                      // extracted text / transcripts
   'notes.create': { req: NoteDraft & { urls?: string[] }; res: Note }
-  'notes.update': { req: { id: string; patch: NoteDraft }; res: Note }
+  'notes.update': { req: { id: string; patch: NoteDraft; expectedRevision?: string }; res: Note }
+  'notes.startSession': { req: { id: string; expectedRevision: string; project: string; task: string; requestId: string; excerpt?: string }; res: {sessionId: string; sent: boolean} }
   'notes.archive': { req: { id: string; archived: boolean }; res: Note }
   'notes.trash': { req: { id: string }; res: Note }
   'notes.restore': { req: { id: string }; res: Note }

@@ -36,6 +36,7 @@ const slots = {
 }
 const disposers: (() => void)[] = []
 const ctx = {
+  remote:{session:{create:async()=>({sessionId:'fixture-session'}), prompt:async()=>({accepted:true})}},
   slots, locale,
   effect(fn: () => unknown) { const d = fn(); if (typeof d === 'function') disposers.push(d as () => void) },
   inject(_deps: string[], fn: (c: unknown) => unknown) { fn(ctx) },

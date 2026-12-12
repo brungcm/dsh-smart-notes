@@ -10,6 +10,10 @@ export interface EditorRequest { id: string | null; checklist?: boolean; pickFil
 export interface Toast { id: number; text: string; action?: { label: string; run: () => void } }
 
 export interface Sn {
+  voiceApi: import('../voiceTransport.ts').LiveVoiceApi | null
+  sessions: import('../logic/noteSession.ts').Sessions
+  voiceIntent: {current: string | null}
+  openSession: (id:string) => void
   t: T
   locale: UiLocale
   /** BCP 47 tag of the UI locale for Intl. */

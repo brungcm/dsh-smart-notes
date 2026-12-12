@@ -3,6 +3,8 @@ import { useRef, useState } from 'react'
 import { NOTE_COLORS, type NoteCard as Card, type NoteColor } from '../../shared/types.ts'
 import type { Key } from '../i18n/index.ts'
 import { mediaUrl } from '../api.ts'
+import { Mic } from 'lucide-react'
+import { messages } from './Voice.tsx'
 import { useSn } from './context.tsx'
 import { Archive, ArchiveX, Check, Ico, KIND_ICON, Palette, Pin, PinOff, RotateCcw, Square, SquareCheck, Trash } from './icons.tsx'
 import { IconButton, Popover, StatusChip, cx } from './kit.tsx'
@@ -20,6 +22,7 @@ export function NoteCard({ card, view, actions, onOpen }: { card: Card; view: 'n
   const { t } = useSn()
   const thumb = mediaUrl(card.thumbnail)
   const [imgOk, setImgOk] = useState(true)
+  const sn = useSn()
   const title = card.title.trim() || t('card.untitled')
   const kinds = [...new Set(card.kinds)]
   return (
@@ -63,6 +66,8 @@ export function NoteCard({ card, view, actions, onOpen }: { card: Card; view: 'n
         ) : (
           <>
             <ColorButton value={card.color} onPick={(c) => actions.color(card, c)} />
+            {sn.voiceApi && <IconButton className="sn-card__voice" label={messages[sn.locale][0]} icon={Mic} size="sm"
+              onClick={() => { sn.go({noteId:card.id}); sn.voiceIntent.current = card.id }} />}
             <IconButton label={view === 'archive' ? t('card.unarchive') : t('card.archive')} icon={view === 'archive' ? ArchiveX : Archive} size="sm" onClick={() => actions.archive(card)} />
             <IconButton label={t('card.delete')} icon={Trash} size="sm" onClick={() => actions.trash(card)} />
           </>

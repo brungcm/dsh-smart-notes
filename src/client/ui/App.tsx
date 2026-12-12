@@ -72,11 +72,33 @@ export function NotesApp({ ctx }: { ctx: any }) {
     setTimeout(() => setToasts((ts) => ts.filter((x) => x.id !== id)), action ? 7000 : 4000)
   }, [])
   const go = useCallback((next: Partial<Nav>) => {
+    voiceIntent.current = null
     setNav((n) => ({ ...n, ...next }))
     scroller.current?.scrollTo({ top: 0 })
   }, [])
 
+  const [voiceApi, setVoiceApi] = useState<Sn['voiceApi']>(null)
+  useEffect(() => {
+    let rev = 0
+    const probe = async () => {
+      const n = ++rev
+      const api = (window as any).__dshLiveVoice
+      setVoiceApi(null)
+      try {
+        if (!api?.noteMode || api.enabled === false || ![api.start,api.stop,api.active,api.Panel,ctx.remote?.session?.create,ctx.remote?.session?.prompt].every(x=>typeof x==='function')) return
+        const r = await fetch(new URL('api/live-voice/config',document.baseURI),{cache:'no-store'})
+        const info = r.ok && await r.json()
+        if (n === rev && info?.noteMode === true && info.enabled !== false && info.selected && api === (window as any).__dshLiveVoice) setVoiceApi(api)
+      } catch { /* integração opcional */ }
+    }
+    void probe()
+    window.addEventListener('dsh-live-voice-change',probe)
+    return () => { rev++; window.removeEventListener('dsh-live-voice-change',probe) }
+  }, [ctx])
+  const voiceIntent = useRef<string | null>(null)
   const sn: Sn = {
+    voiceIntent, voiceApi, sessions:ctx.remote?.session,
+    openSession: id => ctx.uiWorkspace.openSession(id),
     t, locale, intl, dshLocale, nav, go,
     openNote: (id) => { setEditor(null); go({ tab: 'notes', noteId: id, view: nav.view === 'graph' || nav.view === 'settings' ? 'notes' : nav.view }) },
     edit: (req) => setEditor({ ...req, key: ++seq.current }),

@@ -42,6 +42,7 @@ export function Detail({ id }: { id: string }) {
   const { t } = sn
   const [note, setNote] = useState<Note | null>(null)
   const [error, setError] = useState<{ code: string; text: string } | null>(null)
+  const [loaded, setLoaded] = useState(false)
   const [content, setContent] = useState<NoteContent[]>([])
   const [relations, setRelations] = useState<Relation[]>([])
   const [tips, setTips] = useState<Tip[]>([])
@@ -60,7 +61,7 @@ export function Detail({ id }: { id: string }) {
         call('relations.list', { id }).catch(() => [] as Relation[]),
         call('tips.list', { noteId: id }).catch(() => [] as Tip[]),
       ])
-      setContent(c); setRelations(r); setTips(tp)
+      setContent(c); setLoaded(true); setRelations(r); setTips(tp)
     } catch (e) {
       setError({ code: e instanceof ApiError ? e.code : 'internal', text: e instanceof Error ? e.message : String(e) })
     }
@@ -174,7 +175,7 @@ export function Detail({ id }: { id: string }) {
             </ol>
           )}
           {note.labels.length > 0 && <div className="sn-detail__labels">{note.labels.map((l) => <span key={l} className="sn-label" dir="auto">{l}</span>)}</div>}
-          {note.id === id && <Voice key={id} note={note} content={content} />}
+          {sn.voiceApi && loaded && note.id === id && <Voice saved={n => { setNote(n); live.touchList() }} key={id} note={note} content={content} />}
         </header>
 
         <div className={cx('sn-detail__cols', note.sources.length === 0 && !hasSegments && 'sn-detail__cols--single')}>
