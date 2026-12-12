@@ -103,7 +103,7 @@ const zh: Record<Key, string> = {
   'tips.why': '为什么有帮助', 'tips.how': '如何应用', 'tips.useful': '有用', 'tips.dismiss': '忽略', 'tips.markedUseful': '已标记为有用',
   'tips.dismissed': '已忽略', 'tips.unread': '新', 'tips.markAllRead': '全部标为已读',
   'settings.title': '设置', 'settings.defaults': '摘要默认值', 'settings.defaultsHint': '仅对之后新建的笔记生效，已有摘要保持不变。',
-  'settings.length': '默认篇幅', 'settings.framework': '默认方法', 'settings.language': '摘要语言',
+  'settings.length': '默认篇幅', 'settings.framework': '默认方法', 'settings.language': '插件语言',
   'settings.languageAuto': '你书写的语言，否则使用 DSH 界面语言', 'settings.model': '默认模型', 'settings.modelDsh': 'DSH 默认（{name}）',
   'settings.cap': '每日 token 上限', 'settings.capOff': '不限', 'settings.capUnit': '每天 token 数',
   'settings.capHint': '达到上限后，新的摘要会等到第二天。',

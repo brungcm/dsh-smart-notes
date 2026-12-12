@@ -103,7 +103,7 @@ const ru: Record<Key, string> = {
   'tips.why': 'Почему это поможет', 'tips.how': 'Как применить', 'tips.useful': 'Полезно', 'tips.dismiss': 'Скрыть', 'tips.markedUseful': 'Отмечено как полезное',
   'tips.dismissed': 'Скрыто', 'tips.unread': 'Новая', 'tips.markAllRead': 'Отметить все как прочитанные',
   'settings.title': 'Настройки', 'settings.defaults': 'Резюме по умолчанию', 'settings.defaultsHint': 'Применяется к заметкам, созданным с этого момента. Существующие резюме не меняются.',
-  'settings.length': 'Объём по умолчанию', 'settings.framework': 'Метод по умолчанию', 'settings.language': 'Язык резюме',
+  'settings.length': 'Объём по умолчанию', 'settings.framework': 'Метод по умолчанию', 'settings.language': 'Язык плагина',
   'settings.languageAuto': 'Язык вашего текста, иначе язык DSH', 'settings.model': 'Модель по умолчанию', 'settings.modelDsh': 'По умолчанию в DSH ({name})',
   'settings.cap': 'Дневной лимит токенов', 'settings.capOff': 'Без лимита', 'settings.capUnit': 'токенов в день',
   'settings.capHint': 'Когда лимит исчерпан, новые резюме ждут следующего дня.',

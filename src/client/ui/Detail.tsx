@@ -15,7 +15,27 @@ import { Archive, ArchiveX, ArrowLeft, Download, Ico, Inbox, KIND_ICON, Pencil, 
 import { Button, ConfirmDialog, Empty, Field, IconButton, Popover, Segmented, Select, Spinner, StatusChip, cx, reasonText } from './kit.tsx'
 import { Carousel, SourcePreview, Transcript, langName, type PlayerHandle } from './Player.tsx'
 import { BusContext, SummaryBlocks, resolveColor, type DetailBus } from './SummaryView.tsx'
+import { translationText } from '../translation-catalog.ts'
+import { Voice } from './Voice.tsx'
 import { TipCard } from './Tips.tsx'
+
+function ReadableSummary({ id, summary }: { id: string; summary: NonNullable<Note['summary']> }) {
+  const { locale, intl, settings, toast } = useSn()
+  const text = translationText(locale)
+  const [translated, show] = useState<typeof summary | null>(null)
+  const [busy, setBusy] = useState(false)
+  async function toggle() {
+    if (translated) return show(null)
+    setBusy(true)
+    try { show(await call('notes.translateSummary', { id, lang: settings.languageRule === 'auto' ? intl : settings.languageRule })) }
+    catch { toast(text.error) }
+    finally { setBusy(false) }
+  }
+  return <>
+    <Button variant="ghost" onClick={toggle} disabled={busy}>{busy ? text.translating : translated ? text.original : text.translate}</Button>
+    <SummaryBlocks summary={translated ?? summary} />
+  </>
+}
 
 export function Detail({ id }: { id: string }) {
   const sn = useSn()
@@ -154,6 +174,7 @@ export function Detail({ id }: { id: string }) {
             </ol>
           )}
           {note.labels.length > 0 && <div className="sn-detail__labels">{note.labels.map((l) => <span key={l} className="sn-label" dir="auto">{l}</span>)}</div>}
+          {note.id === id && <Voice key={id} note={note} content={content} />}
         </header>
 
         <div className={cx('sn-detail__cols', note.sources.length === 0 && !hasSegments && 'sn-detail__cols--single')}>
@@ -173,7 +194,7 @@ export function Detail({ id }: { id: string }) {
 
           <div className="sn-detail__left">
             <div className="sn-detail__main">
-              {s ? <SummaryBlocks summary={s} /> : (
+              {s ? <ReadableSummary key={[id, s.createdAt, sn.settings.languageRule, sn.locale].join(":")} id={id} summary={s} /> : (
                 <section className="sn-sec">
                   <h2 className="sn-h2">{t('detail.summary')}</h2>
                   {status === 'failed' ? (

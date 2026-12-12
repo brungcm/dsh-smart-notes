@@ -27,6 +27,12 @@
 - Create wikilinks with `[[...]]`, backlinks, suggested relations, a graph, and project tips.
 - Export a self-contained HTML document.
 
+## Voice and language
+
+Choose **Plugin language** in Settings to use an available UI translation and set the default generation language. Auto follows DSH for the interface. Use **Translate** on an existing summary or tip to request a temporary translation from the configured model without overwriting the original.
+
+With the compatible Live Voice plugin enabled and ChatGPT connected, open a note and choose **Talk about this note**. This sends its text, summary and extracted source material to Live Voice/ChatGPT. Wait for the listening indicator before speaking. Incomplete extractions block the call. End it explicitly or leave the note.
+
 ## Five-minute workflow
 
 1. Open **Smart notes** in the DSH sidebar.

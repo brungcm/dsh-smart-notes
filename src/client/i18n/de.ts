@@ -103,7 +103,7 @@ const de: Record<Key, string> = {
   'tips.why': 'Warum es hilft', 'tips.how': 'So setzen Sie es um', 'tips.useful': 'Nützlich', 'tips.dismiss': 'Verwerfen', 'tips.markedUseful': 'Als nützlich markiert',
   'tips.dismissed': 'Verworfen', 'tips.unread': 'Neu', 'tips.markAllRead': 'Alle als gelesen markieren',
   'settings.title': 'Einstellungen', 'settings.defaults': 'Standards für Zusammenfassungen', 'settings.defaultsHint': 'Gelten für Notizen, die Sie ab jetzt erstellen. Bestehende Zusammenfassungen bleiben unverändert.',
-  'settings.length': 'Standardlänge', 'settings.framework': 'Standardmethode', 'settings.language': 'Sprache der Zusammenfassung',
+  'settings.length': 'Standardlänge', 'settings.framework': 'Standardmethode', 'settings.language': 'Plugin-Sprache',
   'settings.languageAuto': 'Sprache Ihres Textes, sonst die DSH-Sprache', 'settings.model': 'Standardmodell', 'settings.modelDsh': 'DSH-Standard ({name})',
   'settings.cap': 'Tageslimit für Tokens', 'settings.capOff': 'Kein Limit', 'settings.capUnit': 'Tokens pro Tag',
   'settings.capHint': 'Ist das Limit erreicht, warten neue Zusammenfassungen bis zum nächsten Tag.',

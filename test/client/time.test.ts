@@ -1,6 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { formatDuration, formatTimestamp } from '../../src/client/logic/time.ts'
+import { formatDate, formatDuration, formatRelative, formatTimestamp } from '../../src/client/logic/time.ts'
+
+test('[REQ-02.1] dates and relative dates respect pt-BR locale', () => {
+  const iso = '2024-01-15T12:00:00.000Z'
+  assert.match(formatDate(iso, 'pt-BR'), /15/)
+  assert.match(formatDate(iso, 'pt-BR'), /jan/)
+  assert.equal(formatRelative('2024-01-15T11:59:30.000Z', 'pt-BR', Date.parse(iso)), 'agora')
+})
 
 test('[REQ-05.4] transcript timestamps are m:ss below an hour', () => {
   assert.equal(formatTimestamp(0), '0:00')

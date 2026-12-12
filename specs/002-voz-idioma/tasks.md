@@ -1,0 +1,3 @@
+- [x] REQ-02.1: idioma da interface e datas
+- [x] REQ-02.2–3: geração e tradução
+- [x] REQ-01.1–3, REQ-02.2, NFR-01: conversa isolada, testes e revisão

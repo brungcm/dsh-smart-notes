@@ -123,7 +123,7 @@ const en = {
   
 
   'settings.title': 'Settings', 'settings.defaults': 'Summary defaults', 'settings.defaultsHint': 'Apply to notes you create from now on. Existing summaries stay as they are.',
-  'settings.length': 'Default length', 'settings.framework': 'Default method', 'settings.language': 'Summary language',
+  'settings.length': 'Default length', 'settings.framework': 'Default method', 'settings.language': 'Plugin language',
   'settings.languageAuto': 'Language of what you type, else the DSH language', 'settings.model': 'Default model', 'settings.modelDsh': 'DSH default ({name})',
   'settings.cap': 'Daily token cap', 'settings.capOff': 'No cap', 'settings.capUnit': 'tokens per day',
   'settings.capHint': 'When the cap is reached, new summaries wait until the next day.',

@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS, type ModelCatalog, type Settings } from '../../shared
 import { call, hostVersion } from '../api.ts'
 import { makeT } from '../i18n/index.ts'
 import { live } from '../live.ts'
-import { pickUiLocale } from '../logic/langs.ts'
+import { pickUiLocale, uiLocaleToIntl } from '../logic/langs.ts'
 import { Board } from './Board.tsx'
 import { SnContext, type EditorRequest, type MainView, type Nav, type Sn, type Toast } from './context.tsx'
 import { Detail } from './Detail.tsx'
@@ -40,12 +40,12 @@ function readNav(): Nav {
 
 export function NotesApp({ ctx }: { ctx: any }) {
   const dshLocale = useDshLocale(ctx)
-  const locale = pickUiLocale(dshLocale)
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  const locale = pickUiLocale(settings.languageRule === 'auto' ? dshLocale : settings.languageRule)
   const t = useMemo(() => makeT(locale), [locale])
-  const intl = locale === 'zh' ? 'zh-CN' : locale === 'pt' ? 'pt-BR' : locale
+  const intl = uiLocaleToIntl(locale)
   const [nav, setNav] = useState<Nav>(readNav)
   const [editor, setEditor] = useState<EditorRequest | null>(null)
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
   const [models, setModels] = useState<ModelCatalog | null>(null)
   const [labels, setLabels] = useState<string[]>([])
   const [toasts, setToasts] = useState<Toast[]>([])

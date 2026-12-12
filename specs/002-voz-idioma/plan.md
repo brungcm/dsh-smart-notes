@@ -1,0 +1,1 @@
+Reutilizar os catálogos, a preferência persistida, o modelo do host e o transporte do Live Voice. Validar o contexto antes do áudio, liberar recursos na saída, testar isolamento e falhas. Traduções transitórias para evitar migração destrutiva.

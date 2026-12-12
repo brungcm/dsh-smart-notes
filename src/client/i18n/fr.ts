@@ -103,7 +103,7 @@ const fr: Record<Key, string> = {
   'tips.why': 'Pourquoi c’est utile', 'tips.how': 'Comment l’appliquer', 'tips.useful': 'Utile', 'tips.dismiss': 'Ignorer', 'tips.markedUseful': 'Marqué utile',
   'tips.dismissed': 'Ignoré', 'tips.unread': 'Nouveau', 'tips.markAllRead': 'Tout marquer comme lu',
   'settings.title': 'Réglages', 'settings.defaults': 'Valeurs par défaut des résumés', 'settings.defaultsHint': 'S’appliquent aux notes créées à partir de maintenant. Les résumés existants ne changent pas.',
-  'settings.length': 'Longueur par défaut', 'settings.framework': 'Méthode par défaut', 'settings.language': 'Langue du résumé',
+  'settings.length': 'Longueur par défaut', 'settings.framework': 'Méthode par défaut', 'settings.language': 'Langue du module',
   'settings.languageAuto': 'Langue de ce que vous écrivez, sinon celle de DSH', 'settings.model': 'Modèle par défaut', 'settings.modelDsh': 'Valeur par défaut de DSH ({name})',
   'settings.cap': 'Plafond quotidien de jetons', 'settings.capOff': 'Sans plafond', 'settings.capUnit': 'jetons par jour',
   'settings.capHint': 'Une fois le plafond atteint, les nouveaux résumés attendent le lendemain.',

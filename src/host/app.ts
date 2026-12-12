@@ -17,6 +17,7 @@ import { Store, now, stripLinks, type JobRow } from './store.ts'
 import { classifyUrl } from '../shared/url.ts'
 import { countWords } from '../shared/words.ts'
 import { detectLang } from '../shared/lang.ts'
+import { translateSummary, translateTips } from './ai/translate.ts'
 
 export const ACCEPTED_TYPES = ['PDF', 'DOCX', 'PPTX', 'XLSX', 'CSV', 'TXT', 'MD', 'HTML']
 const MAX_IMAGES_PER_SOURCE = 20
@@ -446,6 +447,12 @@ export class SmartNotesApp {
     'notes.trash': (b) => { const n = this.store.trash(id(b?.id)); this.bus.emit('notes', {}); this.bus.emit('tips', { unread: this.store.unreadTips() }); return n },
     'notes.restore': (b) => { const n = this.store.restore(id(b?.id)); this.bus.emit('notes', {}); return n },
     'notes.purge': (b) => { this.store.purge(id(b?.id)); this.bus.emit('notes', {}); return {} },
+    'notes.translateSummary': async (b: { id: string; lang: string }) => {
+      const n = this.store.mustNote(id(b?.id)); if (!n.summary) throw new ApiError(400, 'not_ready', 'summary not available')
+      if (!this.llm?.available()) throw new ApiError(503, 'llm_unavailable', 'LLM unavailable')
+      try { return await translateSummary(n.summary, str(b?.lang, 32), this.llm, { model: this.llm.resolve(this.store.settings().defaultModel), signal: this.abort.signal, log: this.d.log }) }
+      catch (e) { if (e instanceof ApiError) throw e; throw new ApiError(502, 'translation_failed', String((e as Error)?.message ?? e)) }
+    },
     'notes.regenerate': (b: { id: string; patch?: NoteDraft }) => {
       const nid = id(b?.id); this.store.mustNote(nid)
       if (b?.patch) this.store.updateNote(nid, b.patch)
@@ -479,6 +486,13 @@ export class SmartNotesApp {
     'relations.list': (b) => this.store.relations(id(b?.id)),
     'relations.reject': (b) => { this.store.rejectRelation(id(b?.noteId), id(b?.otherId)); this.bus.emit('relations', { id: b.noteId }); return {} },
     'tips.list': (b) => this.store.tips(b?.noteId ? id(b.noteId) : undefined),
+    'tips.translate': async (b: { ids?: string[]; lang: string }) => {
+      const all = this.store.tips(); const ids = new Set(arr(b?.ids).slice(0, 20).map(String)); const selected = all.filter((t) => ids.has(t.id))
+      if (!selected.length) throw new ApiError(404, 'not_found')
+      if (!this.llm?.available()) throw new ApiError(503, 'llm_unavailable', 'LLM unavailable')
+      try { return await translateTips(selected, str(b?.lang, 32), this.llm, { model: this.llm.resolve(this.store.settings().defaultModel), signal: this.abort.signal, log: this.d.log }) }
+      catch (e) { if (e instanceof ApiError) throw e; throw new ApiError(502, 'translation_failed', String((e as Error)?.message ?? e)) }
+    },
     'tips.mark': (b) => {
       const action = b?.action; if (!['read', 'useful', 'dismissed'].includes(action)) throw new ApiError(400, 'bad_request')
       const t = this.store.markTip(id(b?.id), action); if (!t) throw new ApiError(404, 'not_found')

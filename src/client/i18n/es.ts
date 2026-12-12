@@ -103,7 +103,7 @@ const es: Record<Key, string> = {
   'tips.why': 'Por qué ayuda', 'tips.how': 'Cómo aplicarlo', 'tips.useful': 'Útil', 'tips.dismiss': 'Descartar', 'tips.markedUseful': 'Marcado como útil',
   'tips.dismissed': 'Descartado', 'tips.unread': 'Nuevo', 'tips.markAllRead': 'Marcar todo como leído',
   'settings.title': 'Ajustes', 'settings.defaults': 'Valores del resumen', 'settings.defaultsHint': 'Se aplican a las notas que crees desde ahora. Los resúmenes existentes no cambian.',
-  'settings.length': 'Extensión predeterminada', 'settings.framework': 'Método predeterminado', 'settings.language': 'Idioma del resumen',
+  'settings.length': 'Extensión predeterminada', 'settings.framework': 'Método predeterminado', 'settings.language': 'Idioma del plugin',
   'settings.languageAuto': 'Idioma de lo que escribes; si no, el idioma de DSH', 'settings.model': 'Modelo predeterminado', 'settings.modelDsh': 'Predeterminado de DSH ({name})',
   'settings.cap': 'Límite diario de tokens', 'settings.capOff': 'Sin límite', 'settings.capUnit': 'tokens al día',
   'settings.capHint': 'Al llegar al límite, los nuevos resúmenes esperan al día siguiente.',

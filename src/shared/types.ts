@@ -232,6 +232,7 @@ export interface Api {
   'notes.restore': { req: { id: string }; res: Note }
   'notes.purge': { req: { id: string }; res: {} }
   'notes.regenerate': { req: { id: string; patch?: NoteDraft }; res: Note }
+  'notes.translateSummary': { req: { id: string; lang: string }; res: Summary }
   'notes.titles': { req: { q: string; exclude?: string }; res: { id: string; title: string }[] }   // [[ autocomplete
   'sources.addUrl': { req: { noteId: string; url: string; force?: boolean }; res: { source: Source } | { duplicate: DuplicateHit } }
   'sources.remove': { req: { id: string }; res: Note }
@@ -246,6 +247,7 @@ export interface Api {
   'relations.reject': { req: { noteId: string; otherId: string }; res: {} }
   'tips.list': { req: { noteId?: string }; res: Tip[] }
   'tips.mark': { req: { id: string; action: 'read' | 'useful' | 'dismissed' }; res: Tip }
+  'tips.translate': { req: { ids?: string[]; lang: string }; res: Tip[] }
   'projects.list': { req: {}; res: { workspaces: { id: string; title: string; path: string; excluded: boolean }[]; projects: Project[] } }
   'projects.rescan': { req: {}; res: {} }
   'settings.get': { req: {}; res: Settings }

@@ -103,7 +103,7 @@ const ja: Record<Key, string> = {
   'tips.why': '役立つ理由', 'tips.how': '活かし方', 'tips.useful': '役に立った', 'tips.dismiss': '閉じる', 'tips.markedUseful': '役に立ったとマーク済み',
   'tips.dismissed': '閉じました', 'tips.unread': '新着', 'tips.markAllRead': 'すべて既読にする',
   'settings.title': '設定', 'settings.defaults': '要約のデフォルト', 'settings.defaultsHint': 'これから作成するノートに適用されます。既存の要約は変わりません。',
-  'settings.length': 'デフォルトの長さ', 'settings.framework': 'デフォルトの方法', 'settings.language': '要約の言語',
+  'settings.length': 'デフォルトの長さ', 'settings.framework': 'デフォルトの方法', 'settings.language': 'プラグインの言語',
   'settings.languageAuto': '入力した言語、なければ DSH の言語', 'settings.model': 'デフォルトのモデル', 'settings.modelDsh': 'DSH のデフォルト（{name}）',
   'settings.cap': '1 日のトークン上限', 'settings.capOff': '上限なし', 'settings.capUnit': 'トークン / 日',
   'settings.capHint': '上限に達すると、新しい要約は翌日まで待機します。',

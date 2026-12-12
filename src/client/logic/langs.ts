@@ -24,6 +24,12 @@ export function uiLocaleToSummaryLang(l: UiLocale): string {
   return l === 'zh' ? 'zh-CN' : l === 'pt' ? 'pt-BR' : l
 }
 
+/** Canonical BCP 47 locale used by Intl and the document for each UI dictionary. */
+export function uiLocaleToIntl(l: UiLocale | string): string {
+  const base = String(l).toLowerCase().split(/[-_]/)[0]
+  return base === 'zh' ? 'zh-CN' : base === 'pt' ? 'pt-BR' : base
+}
+
 export const MIN_DETECT_CHARS = 20
 
 /**

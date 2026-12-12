@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SUMMARY_LANGS, languageOptions, normalizeTag, presetSummaryLang } from '../../src/client/logic/langs.ts'
+import { SUMMARY_LANGS, languageOptions, normalizeTag, presetSummaryLang, uiLocaleToIntl } from '../../src/client/logic/langs.ts'
 
 const detect = (t: string) => (/ção|você|não/.test(t) ? 'pt' : /[\u4e00-\u9fff]/.test(t) ? 'zh' : /the|and/.test(t) ? 'en' : null)
 
@@ -18,6 +18,12 @@ test('[REQ-08.4] preset falls back to the body, then to the DSH language, then E
 
 test('[REQ-03.10] a fixed settings rule wins over detection', () => {
   assert.equal(presetSummaryLang({ objective: 'Quero entender a decisão não óbvia', body: '', uiLocale: 'en', rule: 'de', detect }), 'de')
+})
+
+test('[REQ-02.1] UI locales map to regional Intl tags for Portuguese dates', () => {
+  assert.equal(uiLocaleToIntl('pt'), 'pt-BR')
+  assert.equal(uiLocaleToIntl('zh'), 'zh-CN')
+  assert.equal(uiLocaleToIntl('en'), 'en')
 })
 
 test('[REQ-08.5] the picker offers about 100 BCP 47 languages and keeps an unknown current tag', () => {

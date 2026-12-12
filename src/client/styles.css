@@ -312,6 +312,7 @@ body[data-ds-dark-theme] .sn-root .sn-switch__knob { background: var(--sn-ink); 
 .sn-detail__sources li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--sn-ink-2); }
 .sn-detail__sources li svg { flex: none; }
 .sn-detail__sources a, .sn-detail__sources span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sn-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; font-size: 13px; }
 .sn-detail__labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .sn-detail__cols { display: flex; flex-direction: column; gap: 0; }
 .sn-detail__left, .sn-detail__right { display: contents; }

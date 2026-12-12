@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { Tip } from '../../shared/types.ts'
 import { call } from '../api.ts'
+import { translationText } from '../translation-catalog.ts'
 import { live } from '../live.ts'
 import { formatRelative } from '../logic/time.ts'
 import { useSn } from './context.tsx'
@@ -11,6 +12,11 @@ import { Button, Empty, Spinner, cx } from './kit.tsx'
 export function TipCard({ tip, onChange, compact }: { tip: Tip; onChange: (t: Tip) => void; compact?: boolean }) {
   const sn = useSn()
   const { t } = sn
+  const [translated, setTranslated] = useState<Tip | null>(null)
+  const [translating, setTranslating] = useState(false)
+  const tr = translationText(sn.intl)
+  const show = translated ?? tip
+  const translate = async () => { setTranslating(true); try { const r = await call('tips.translate', { ids: [tip.id], lang: sn.settings.languageRule === 'auto' ? sn.intl : sn.settings.languageRule }); setTranslated(r[0] ?? null) } catch { sn.toast(tr.error) } finally { setTranslating(false) } }
   const mark = (action: 'read' | 'useful' | 'dismissed') => {
     const optimistic: Tip = { ...tip, readAt: tip.readAt ?? new Date().toISOString(), verdict: action === 'read' ? tip.verdict : action }
     onChange(optimistic)
@@ -18,7 +24,7 @@ export function TipCard({ tip, onChange, compact }: { tip: Tip; onChange: (t: Ti
   }
   const unread = !tip.readAt
   return (
-    <article className={cx('sn-tip', unread && 'is-unread', tip.verdict === 'dismissed' && 'is-dismissed')} aria-label={tip.projectName + ' · ' + tip.noteTitle}>
+    <article className={cx('sn-tip', unread && 'is-unread', tip.verdict === 'dismissed' && 'is-dismissed')} aria-label={show.projectName + ' · ' + show.noteTitle}>
       <div className="sn-tip__head">
         <span className="sn-tip__icon"><Ico icon={FolderGit2} size={16} /></span>
         <div className="sn-tip__project">
@@ -32,11 +38,11 @@ export function TipCard({ tip, onChange, compact }: { tip: Tip; onChange: (t: Ti
           <Ico icon={ExternalLink} size={14} /><span dir="auto">{tip.noteTitle || t('card.untitled')}</span>
         </button>
       )}
-      <div className="sn-tip__block"><div className="sn-label-strong">{t('tips.why')}</div><p dir="auto">{tip.why}</p></div>
-      <div className="sn-tip__block"><div className="sn-label-strong">{t('tips.how')}</div><p dir="auto">{tip.how}</p></div>
+      <div className="sn-tip__block"><div className="sn-label-strong">{t('tips.why')}</div><p dir="auto">{show.why}</p></div>
+      <div className="sn-tip__block"><div className="sn-label-strong">{t('tips.how')}</div><p dir="auto">{show.how}</p></div>
       <div className="sn-tip__foot">
         <span className="sn-caption">{formatRelative(tip.createdAt, sn.intl)}</span>
-        <div className="sn-tip__actions">
+        <div className="sn-tip__actions"><Button size="sm" variant="ghost" onClick={translate} disabled={translating}>{translating ? tr.translating : tr.translate}</Button>{translated && <Button size="sm" variant="ghost" onClick={() => setTranslated(null)}>{tr.original}</Button>}
           {tip.verdict === 'useful' ? <span className="sn-pill sn-pill--accent"><Ico icon={Check} size={14} />{t('tips.markedUseful')}</span>
             : tip.verdict === 'dismissed' ? <span className="sn-pill">{t('tips.dismissed')}</span> : (
               <>
