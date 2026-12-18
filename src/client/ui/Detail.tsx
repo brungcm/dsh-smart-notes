@@ -175,7 +175,7 @@ export function Detail({ id }: { id: string }) {
             </ol>
           )}
           {note.labels.length > 0 && <div className="sn-detail__labels">{note.labels.map((l) => <span key={l} className="sn-label" dir="auto">{l}</span>)}</div>}
-          {sn.voiceApi && loaded && note.id === id && <Voice saved={n => { setNote(n); live.touchList() }} key={id} note={note} content={content} />}
+          {(sn.voiceApi || sn.dictation) && loaded && note.id === id && <Voice saved={n => { setNote(n); live.touchList() }} key={id} note={note} content={content} />}
         </header>
 
         <div className={cx('sn-detail__cols', note.sources.length === 0 && !hasSegments && 'sn-detail__cols--single')}>

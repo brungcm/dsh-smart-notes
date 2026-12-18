@@ -66,7 +66,7 @@ export function NoteCard({ card, view, actions, onOpen }: { card: Card; view: 'n
         ) : (
           <>
             <ColorButton value={card.color} onPick={(c) => actions.color(card, c)} />
-            {sn.voiceApi && <IconButton className="sn-card__voice" label={messages[sn.locale][0]} icon={Mic} size="sm"
+            {(sn.voiceApi || sn.dictation) && <IconButton className="sn-card__voice" label={sn.voiceApi ? messages[sn.locale][0] : sn.locale==='pt'?'Ditado no DSH':'DSH dictation'} icon={Mic} size="sm"
               onClick={() => { sn.go({noteId:card.id}); sn.voiceIntent.current = card.id }} />}
             <IconButton label={view === 'archive' ? t('card.unarchive') : t('card.archive')} icon={view === 'archive' ? ArchiveX : Archive} size="sm" onClick={() => actions.archive(card)} />
             <IconButton label={t('card.delete')} icon={Trash} size="sm" onClick={() => actions.trash(card)} />

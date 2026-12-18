@@ -5,6 +5,10 @@ import { call, hostVersion } from '../api.ts'
 import { makeT } from '../i18n/index.ts'
 import { live } from '../live.ts'
 import { pickUiLocale, uiLocaleToIntl } from '../logic/langs.ts'
+function unwrap(result:any) {
+  if (!result?.ok) throw new Error('DSH RPC failed')
+  return result.value
+}
 import { Board } from './Board.tsx'
 import { SnContext, type EditorRequest, type MainView, type Nav, type Sn, type Toast } from './context.tsx'
 import { Detail } from './Detail.tsx'
@@ -78,26 +82,55 @@ export function NotesApp({ ctx }: { ctx: any }) {
   }, [])
 
   const [voiceApi, setVoiceApi] = useState<Sn['voiceApi']>(null)
+  const [dictation,setDictation] = useState(false)
   useEffect(() => {
     let rev = 0
     const probe = async () => {
       const n = ++rev
       const api = (window as any).__dshLiveVoice
-      setVoiceApi(null)
+      if (!api?.noteMode || api.enabled === false || ![api.start,api.stop,api.active,api.Panel].every(x=>typeof x==='function')) {
+        setVoiceApi(null); return
+      }
+      let enabled = true
       try {
-        if (!api?.noteMode || api.enabled === false || ![api.start,api.stop,api.active,api.Panel,ctx.remote?.session?.create,ctx.remote?.session?.prompt].every(x=>typeof x==='function')) return
-        const r = await fetch(new URL('api/live-voice/config',document.baseURI),{cache:'no-store'})
-        const info = r.ok && await r.json()
-        if (n === rev && info?.noteMode === true && info.enabled !== false && info.selected && api === (window as any).__dshLiveVoice) setVoiceApi(api)
-      } catch { /* integração opcional */ }
+        const r = await fetch(new URL('api/live-voice/config',document.baseURI),{cache:'no-store',signal:AbortSignal.timeout(3500)})
+        if (r.ok) {
+          const info = await r.json()
+          enabled = info.enabled !== false && info.noteMode !== false && info.selected !== null
+        } else if ([401,403,404].includes(r.status)) enabled = false
+      } catch { /* start exige confirmação noteMode do host antes de transmitir turnos */ }
+      if (n === rev && api === (window as any).__dshLiveVoice) setVoiceApi(enabled ? api : null)
     }
     void probe()
+    const timer = setInterval(()=>{ if (!document.hidden) void probe() }, 5000)
+    window.addEventListener('focus',probe)
     window.addEventListener('dsh-live-voice-change',probe)
-    return () => { rev++; window.removeEventListener('dsh-live-voice-change',probe) }
-  }, [ctx])
+    return () => { rev++; clearInterval(timer); window.removeEventListener('focus',probe); window.removeEventListener('dsh-live-voice-change',probe) }
+  }, [])
+  useEffect(()=>{
+    let disposed = false
+    const scope = ctx.inject(['remote.speech'],(c:any)=>{
+      let active = true
+      const check = async () => {
+        try {
+          const catalog = unwrap(await c.remote.speech.catalog())
+          const enabled = c.slots.entries('plugins.bundle.activation').some((e:any)=>e.key==='@deepseek-ai/dsh-experimental-voice-input-bundle')
+          if (active && !disposed) setDictation(enabled && catalog.providers.some((p:any)=>p.id===catalog.selection.providerId && p.preparation.phase==='ready'))
+        } catch { if (active && !disposed) setDictation(false) }
+      }
+      void check()
+      window.addEventListener('focus',check)
+      return ()=>{ active=false; window.removeEventListener('focus',check); if (!disposed) setDictation(false) }
+    })
+    return ()=>{ disposed=true; scope?.dispose?.() }
+  },[ctx])
   const voiceIntent = useRef<string | null>(null)
   const sn: Sn = {
-    voiceIntent, voiceApi, sessions:ctx.remote?.session,
+    voiceIntent, voiceApi, dictation, sessions:{
+      create: async input => unwrap(await ctx.remote.session.create(input)),
+      prompt: async input => unwrap(await ctx.remote.session.prompt(input)),
+      list: async input => unwrap(await ctx.remote.session.list(input)),
+    },
     openSession: id => ctx.uiWorkspace.openSession(id),
     t, locale, intl, dshLocale, nav, go,
     openNote: (id) => { setEditor(null); go({ tab: 'notes', noteId: id, view: nav.view === 'graph' || nav.view === 'settings' ? 'notes' : nav.view }) },

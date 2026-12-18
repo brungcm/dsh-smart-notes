@@ -54,14 +54,22 @@ export function Voice({ note, content, saved }: { saved: (n: Note) => void; note
     catch { setState('incomplete'); return }
     const controller = new AbortController()
     call.current = controller
+    setSid('')
     setNotice('')
     setState('connecting')
     const disconnected = () => {
       if (call.current === controller) { stop(); setState('failed') }
     }
     try {
+      if (voiceApi && (await navigator.permissions?.query({name:'microphone' as PermissionName}).catch(()=>null))?.state==='denied') throw new DOMException('Microphone','NotAllowedError')
       const agent = await noteSession(sessions,controller.signal,()=>context)
       setSid(agent.sessionId)
+      if (!voiceApi) {
+        await agent.ask('Confirme apenas que recebeu a nota e aguarde minha próxima pergunta.')
+        if (!controller.signal.aborted) { stop(); openSession(agent.sessionId) }
+        return
+      }
+      if ((window as any).__dshLiveVoice !== voiceApi) throw new Error('Voice provider changed')
       const pt = locale === 'pt'
       const actions = voiceActions(note,controller.signal,pt,n=>{
         context = voiceContext(n,content,settings.languageRule === 'auto' ? intl : settings.languageRule)
@@ -75,12 +83,20 @@ export function Voice({ note, content, saved }: { saved: (n: Note) => void; note
       if (controller.signal.aborted) return close()
       controller.signal.addEventListener('abort', close, { once: true })
       setState('active')
-    } catch { disconnected() }
+    } catch (error) {
+      if (call.current !== controller) return
+      const pt = locale==='pt'
+      setNotice(error instanceof DOMException && error.name==='NotAllowedError' ? (pt?'Permita o microfone no navegador.':'Allow microphone access.') :
+        error instanceof Error && error.message==='DSH RPC failed' ? (pt?'O DSH recusou a operação da sessão.':'DSH session request failed.') :
+        (pt?'Confira o Live Voice, o microfone e a conexão.':'Check Live Voice, your microphone and network.'))
+      disconnected()
+    }
   }
   const busy = state === 'connecting' || state === 'active'
   return <div className="sn-voice">
-    <Button variant={busy ? 'danger' : 'soft'} icon={busy ? PhoneOff : Mic} onClick={busy ? stop : connect}>{busy ? end : start}</Button>
-    <span role="status">{{ idle: 'Live Voice · ChatGPT', active, connecting, failed, incomplete }[state]}</span>
+    <Button variant={busy ? 'danger' : 'soft'} icon={busy ? PhoneOff : Mic} onClick={busy ? stop : connect}>{busy ? end : voiceApi ? start : locale==='pt'?'Ditado no DSH':'DSH dictation'}</Button>
+    <span role="status">{{ idle: voiceApi ? 'Live Voice · ChatGPT' : locale==='pt'?'Abrir sessão por turnos':'Open turn-based session', active, connecting, failed, incomplete }[state]}</span>
+    {state==='failed' && notice && <span role="alert">{notice}</span>}
     {busy && notice && <span role="status">{notice}</span>}
     {review && <><strong style={{overflowWrap:'anywhere'}}>{review.preview}</strong>
       <Button onClick={() => review.decide(true)}>{locale === 'pt' ? 'Confirmar' : 'Confirm'}</Button>

@@ -31,12 +31,14 @@ type Reg = { meta: any; Comp: ComponentType<any> }
 const registry: Reg[] = []
 const slotListeners = new Set<Listener>()
 const slots = {
+  entries:()=> (window as any).official ? [{key:'@deepseek-ai/dsh-experimental-voice-input-bundle'}] : [],
   inject(_name: string, fn: () => unknown) { return fn() },
   register(meta: any, Comp: ComponentType<any>) { const r = { meta, Comp }; registry.push(r); slotListeners.forEach((l) => l()); return () => { registry.splice(registry.indexOf(r), 1) } },
 }
 const disposers: (() => void)[] = []
 const ctx = {
-  remote:{session:{create:async()=>({sessionId:'fixture-session'}), prompt:async()=>({accepted:true})}},
+  uiWorkspace:{openSession:(sid:string)=>{(window as any).opened=sid}},
+  remote:{speech:{catalog:async()=>({ok:true,value:{providers:[{id:'p',preparation:{phase:'ready'}}],selection:{providerId:'p'}}})},session:{create:async()=>{const w=window as any;w.created=(w.created||0)+1;return {ok:w.fail!=='create',value:{sessionId:'fixture-session'}}}, prompt:async()=>{const w=window as any;w.prompted=(w.prompted||0)+1;return {ok:w.fail!=='prompt',value:{accepted:true}}}}},
   slots, locale,
   effect(fn: () => unknown) { const d = fn(); if (typeof d === 'function') disposers.push(d as () => void) },
   inject(_deps: string[], fn: (c: unknown) => unknown) { fn(ctx) },

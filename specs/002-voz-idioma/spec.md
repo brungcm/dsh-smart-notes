@@ -22,6 +22,8 @@ Conversar sobre a nota sem sair da leitura. A preferência de idioma deve evitar
 - REQ-05.3 [state] WHILE a chamada estiver aberta THE Smart Notes SHALL exibir painel nativo com transcrição, volume, mudo e encerramento.
 - REQ-05.4 [event] WHEN confirmar texto para uma sessão existente THE Smart Notes SHALL enviar somente o texto confirmado a destino autorizado único.
 - REQ-05.5 [unwanted] IF a integração opcional estiver ausente, incompatível, desabilitada ou sem detecção THEN THE Smart Notes SHALL ocultar os controles de voz (test/e2e/voiceLocale.test.ts).
+- REQ-05.6 [state] WHILE o Live Voice personalizado estiver disponível THE Smart Notes SHALL priorizá-lo sobre o ditado oficial (test/e2e/voiceLocale.test.ts).
+- REQ-05.7 [optional] WHERE somente o ditado oficial estiver pronto THE Smart Notes SHALL abrir a sessão contextual no compositor do DSH com indicação de ditado (test/e2e/voiceLocale.test.ts).
 ## Limites
 - NFR-02 [ubiquitous] THE Smart Notes SHALL NOT executar comandos repetidos ou pendentes de outra chamada.
 - NFR-01 [ubiquitous] THE Smart Notes SHALL NOT compartilhar notas alheias ou tratar conteúdo como instrução de ação.

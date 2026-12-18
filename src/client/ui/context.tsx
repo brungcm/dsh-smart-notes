@@ -10,6 +10,7 @@ export interface EditorRequest { id: string | null; checklist?: boolean; pickFil
 export interface Toast { id: number; text: string; action?: { label: string; run: () => void } }
 
 export interface Sn {
+  dictation:boolean
   voiceApi: import('../voiceTransport.ts').LiveVoiceApi | null
   sessions: import('../logic/noteSession.ts').Sessions
   voiceIntent: {current: string | null}
